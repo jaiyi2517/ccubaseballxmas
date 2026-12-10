@@ -413,6 +413,158 @@
             box-shadow: 0 0 30px rgba(255,255,255,0.8);
         }
 
+
+        /* --- 導覽列：四顆按鈕在手機上也放得下 --- */
+        nav { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+        nav::-webkit-scrollbar { display: none; }
+        .nav-btn:first-child { margin-left: auto; }
+        .nav-btn:last-child { margin-right: auto; }
+        @media (max-width: 520px) {
+            .nav-btn { padding: 6px 9px; margin: 0 2px; font-size: .8rem; gap: 3px; }
+        }
+
+        /* --- THEME 4: 聖誕拉霸機 --- */
+        .xm-wrap, .xm-wrap *, .jp-card, .jp-card * { box-sizing: border-box; }
+        .xm-wrap { --rh: 128px; width: min(92vw, 480px); position: relative; flex: none; }
+        @media (min-width: 768px) { .xm-wrap { --rh: 140px; } }
+        .xm-head { text-align: center; margin-bottom: 10px; position: relative; }
+        .xm-title { font-size: clamp(1.9rem, 7vw, 2.6rem); letter-spacing: .12em; line-height: 1.1; }
+        .xm-sub { color: #9ca3af; font-size: .8rem; margin-top: 2px; }
+        .xm-machine {
+            position: relative; border-radius: 26px; padding: 12px 12px 14px;
+            background: linear-gradient(180deg, #d4172f 0%, #a30f23 55%, #7d0a1b 100%);
+            border: 5px solid #FFD700;
+            box-shadow: inset 0 0 0 3px #b8860b, inset 0 8px 18px rgba(255,255,255,.18), 0 0 40px rgba(255,50,50,.35), 0 20px 40px rgba(0,0,0,.6);
+        }
+        .xm-machine.shake { animation: xmShake .5s linear 2; }
+        @keyframes xmShake { 0%,100% { transform: none; } 20% { transform: translate(-4px,1px) rotate(-.6deg); } 40% { transform: translate(4px,-1px) rotate(.6deg); } 60% { transform: translate(-3px,0); } 80% { transform: translate(3px,1px); } }
+        .xm-cane {
+            height: 12px; border-radius: 6px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,.3);
+            background: repeating-linear-gradient(45deg, #fff 0 9px, #1f8f4e 9px 18px);
+        }
+        .xm-bulbs { display: flex; justify-content: space-between; padding: 0 4px; }
+        .xm-bulb { width: 12px; height: 12px; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px 1px currentColor; animation: xmBulb 1.1s ease-in-out infinite alternate; }
+        .xm-bulb:nth-child(4n+1) { color: #ff5a5a; }
+        .xm-bulb:nth-child(4n+2) { color: #FFD700; }
+        .xm-bulb:nth-child(4n+3) { color: #2ee66f; }
+        .xm-bulb:nth-child(4n)   { color: #fff6d6; }
+        .xm-bulb:nth-child(even) { animation-delay: .55s; }
+        .xm-machine.spinning .xm-bulb { animation-duration: .22s; }
+        @keyframes xmBulb { from { opacity: .35; transform: scale(.85); } to { opacity: 1; transform: scale(1.05); } }
+        .xm-plate {
+            margin: 8px auto 10px; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: .1em; white-space: nowrap;
+            color: #FFD700; background: linear-gradient(#0e5a3a, #083b27); border: 2px solid #FFD700; border-radius: 12px; padding: 2px 0;
+            text-shadow: 0 0 10px rgba(255,215,0,.6);
+        }
+        .xm-main { display: flex; align-items: center; gap: 8px; }
+        .xm-panel {
+            flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; padding: 10px 8px;
+            background: #07261b; border: 3px solid #FFD700; border-radius: 16px; box-shadow: inset 0 0 20px rgba(0,0,0,.85);
+        }
+        .xm-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .xm-label { text-align: center; font-size: .72rem; color: #FFD700; letter-spacing: .18em; }
+        .xm-x { color: #FFD700; font-size: .95rem; padding-top: 22px; }
+        .xm-window {
+            position: relative; box-sizing: border-box; height: var(--rh); overflow: hidden; border-radius: 10px;
+            background: linear-gradient(90deg, #efe6cf, #fffaf0 50%, #efe6cf); border: 2px solid #b8860b;
+            box-shadow: inset 0 0 12px rgba(0,0,0,.5);
+        }
+        .xm-window::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(rgba(0,0,0,.5), transparent 30%, transparent 70%, rgba(0,0,0,.5));
+        }
+        .xm-strip { will-change: transform; transition: filter .2s; }
+        .xm-strip.fast { filter: blur(2.2px); }
+        .xm-item {
+            height: calc(var(--rh) - 4px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px; padding: 4px 6px; text-align: center; color: #1b1b1b; font-weight: 900; line-height: 1.25;
+            font-size: clamp(1.05rem, 4.6vw, 1.35rem);
+        }
+        .xm-item .ic { font-size: 2rem; line-height: 1; }
+        .xm-item.sp .ic { font-size: 3.6rem; }
+        .xm-window.landed { animation: xmThump .35s ease-out; }
+        @keyframes xmThump { 0% { transform: translateY(0); } 35% { transform: translateY(5px); } 100% { transform: translateY(0); } }
+        .xm-window.hit { box-shadow: inset 0 0 12px rgba(0,0,0,.5), 0 0 18px 4px rgba(255,215,0,.9); border-color: #fff3a0; }
+        .xm-window.jp { animation: xmJp .45s ease-in-out infinite alternate; }
+        @keyframes xmJp { from { box-shadow: inset 0 0 12px rgba(0,0,0,.5), 0 0 12px 2px rgba(255,215,0,.6); } to { box-shadow: inset 0 0 12px rgba(0,0,0,.2), 0 0 34px 10px rgba(255,255,255,.95); } }
+
+        .xm-lever { position: relative; flex: none; width: 26px; height: 150px; cursor: pointer; }
+        .xm-lever::before { content: ''; position: absolute; left: 50%; top: 20px; bottom: 10px; width: 8px; transform: translateX(-50%); border-radius: 4px; background: linear-gradient(90deg, #555, #eee, #555); opacity: .35; }
+        .xm-stick { position: absolute; left: 50%; width: 8px; margin-left: -4px; bottom: 20px; height: 118px; transform-origin: bottom; border-radius: 4px; background: linear-gradient(90deg, #9a9a9a, #fff 45%, #8a8a8a); }
+        .xm-ball { position: absolute; top: 0; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a9a, #e0152e 50%, #7a0010); box-shadow: 0 3px 6px rgba(0,0,0,.5); }
+        .xm-base { position: absolute; bottom: 0; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3a0, #FFD700 50%, #8a6a00); box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+        .xm-lever.pulled .xm-stick { animation: xmStick .9s ease-in-out; }
+        .xm-lever.pulled .xm-ball { animation: xmBall .9s ease-in-out; }
+        @keyframes xmStick { 0% { transform: scaleY(1); } 40%, 55% { transform: scaleY(.22); } 100% { transform: scaleY(1); } }
+        @keyframes xmBall { 0% { transform: translateY(0); } 40%, 55% { transform: translateY(92px); } 100% { transform: translateY(0); } }
+
+        .xm-banner {
+            margin-top: 10px; min-height: 124px; border-radius: 14px; padding: 8px 10px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            background: #07261b; border: 2px dashed rgba(255,215,0,.5); color: #9bb5a8; font-size: .9rem;
+        }
+        .xm-banner small { color: #FFD700; font-size: .7rem; letter-spacing: .25em; }
+        .xm-banner b { color: #fff; font-size: 1.15rem; font-weight: 900; line-height: 1.3; }
+        .xm-desc { margin: 0; font-size: clamp(1.2rem, 5.2vw, 1.4rem); font-weight: 700; line-height: 1.5; color: #fff; }
+        .xm-banner.show { border-style: solid; border-color: #FFD700; background: linear-gradient(#0e5a3a, #07261b); animation: xmPop .55s cubic-bezier(.2,1.4,.4,1); }
+        @keyframes xmPop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+        .xm-pull {
+            width: 100%; height: 76px; margin-top: 18px; border-radius: 999px; border: 4px solid #FFD700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; font-weight: 900; font-size: 1.3rem;
+            background: radial-gradient(circle at 50% 25%, #ff6b6b, #e0152e 45%, #9c0a1e);
+            box-shadow: 0 8px 0 #6e0612, 0 14px 30px rgba(255,40,60,.45), inset 0 3px 8px rgba(255,255,255,.35);
+            text-shadow: 0 2px 4px rgba(0,0,0,.5); transition: transform .08s, box-shadow .08s, filter .3s;
+            animation: xmBtnGlow 1.6s ease-in-out infinite alternate;
+        }
+        .xm-pull-main { font-size: 2.6rem; letter-spacing: .12em; line-height: 1; }
+        .xm-pull:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 2px 0 #6e0612, 0 6px 16px rgba(255,40,60,.4), inset 0 3px 8px rgba(255,255,255,.35); }
+        .xm-pull:disabled { animation: none; filter: grayscale(.55) brightness(.8); cursor: default; transform: translateY(6px); box-shadow: 0 2px 0 #6e0612; }
+        @keyframes xmBtnGlow { from { filter: brightness(1); } to { filter: brightness(1.15); } }
+
+        .xm-banner { min-height: 160px; }
+        @media (min-width: 768px) {
+            .xm-wrap { width: min(92vw, 620px); }
+            .xm-banner { min-height: 146px; }
+            .xm-desc { font-size: 1.75rem; line-height: 1.45; }
+        }
+        /* 較矮的螢幕（投影機、筆電）縮小一點，確保按鈕完整可見 */
+        @media (min-width: 768px) and (max-height: 860px) {
+            .xm-wrap { --rh: 100px; }
+            .xm-head { margin-bottom: 4px; }
+            .xm-sub { display: none; }
+            .xm-plate { margin: 4px auto 6px; font-size: 1.35rem; }
+            .xm-lever { height: 128px; }
+            .xm-stick { height: 96px; }
+            .xm-pull { height: 62px; margin-top: 12px; }
+            .xm-pull-main { font-size: 2.1rem; }
+            .xm-banner { min-height: 122px; margin-top: 8px; padding: 6px 10px; }
+            .xm-desc { font-size: 1.5rem; line-height: 1.4; }
+            @keyframes xmBall { 0% { transform: translateY(0); } 40%, 55% { transform: translateY(74px); } 100% { transform: translateY(0); } }
+        }
+
+        /* 彩蛋全螢幕卡 */
+        .jp-overlay { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,.85); }
+        .jp-overlay.show { display: flex; animation: jpFade .35s ease-out; }
+        @keyframes jpFade { from { opacity: 0; } to { opacity: 1; } }
+        .jp-overlay.santa { background: radial-gradient(circle at 50% 40%, rgba(255,215,0,.38), rgba(0,0,0,.92) 70%); }
+        .jp-overlay.ball { background: radial-gradient(circle at 50% 40%, rgba(255,40,40,.4), rgba(0,0,0,.94) 70%); }
+        .jp-overlay.ball::before { content: ''; position: absolute; inset: 0; background: #ff1a1a; opacity: 0; animation: jpAlarm .9s ease-in-out infinite alternate; pointer-events: none; }
+        @keyframes jpAlarm { from { opacity: .03; } to { opacity: .24; } }
+        .jp-lights { position: absolute; top: 14px; left: 0; width: 100%; display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+        .jp-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .jp-card { position: relative; width: min(88vw, 380px); padding: 26px 20px 22px; border-radius: 24px; text-align: center; animation: jpIn .75s cubic-bezier(.2,1.3,.3,1) both; box-shadow: 0 0 60px rgba(255,255,255,.25), 0 20px 50px rgba(0,0,0,.7); }
+        @keyframes jpIn { from { transform: scale(.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        .santa .jp-card { background: linear-gradient(160deg, #fff8dc, #ffd700 55%, #e0a800); color: #3a2500; border: 4px solid #fff3a0; }
+        .ball .jp-card { background: linear-gradient(160deg, #ff3b3b, #b30014 60%, #6e000c); color: #fff; border: 4px solid #ffb3b3; }
+        .jp-icons { font-size: 4.2rem; line-height: 1.1; animation: jpBounce 1s ease-in-out infinite alternate; }
+        @keyframes jpBounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-8px) scale(1.08); } }
+        .jp-kicker { margin-top: 6px; font-size: .85rem; letter-spacing: .35em; opacity: .85; }
+        .jp-title { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: clamp(2.4rem, 11vw, 3.2rem); line-height: 1.15; margin: 6px 0 4px; }
+        .jp-sub { font-size: 1rem; opacity: .9; }
+        .jp-btn { margin-top: 18px; padding: 12px 36px; border-radius: 999px; font-weight: 900; font-size: 1.15rem; border: none; cursor: pointer; }
+        .santa .jp-btn { background: #3a2500; color: #FFD700; }
+        .ball .jp-btn { background: #fff; color: #b30014; }
     </style>
 </head>
 <body>
@@ -429,6 +581,9 @@
         </button>
         <button onclick="switchTab(3)" id="btn-tab3" class="nav-btn">
             <span>🎅</span> 天選之人
+        </button>
+        <button onclick="switchTab(4)" id="btn-tab4" class="nav-btn">
+            <span>🎄</span> 聖誕懲罰
         </button>
     </nav>
 
@@ -529,6 +684,56 @@
         </button>
     </section>
 
+    <!-- 頁面 4: 聖誕拉霸機 -->
+    <section id="theme4" class="page-section">
+        <div class="xm-wrap">
+            <div class="xm-head">
+                <h2 class="serif-title xm-title"><span style="color:#ff4a4a">XMAS</span> <span style="color:#2ee66f">SLOT</span></h2>
+                <p class="xm-sub">拉下拉桿，看看誰要受罰</p>
+            </div>
+
+            <div class="xm-machine" id="xmMachine">
+                <div class="xm-cane"></div>
+                <div class="xm-bulbs" id="xmBulbs"></div>
+                <div class="xm-plate">CHRISTMAS PUNISH</div>
+                <div class="xm-main">
+                    <div class="xm-panel">
+                        <div class="xm-col">
+                            <div class="xm-label">懲罰動作</div>
+                            <div class="xm-window" id="xmReel1"><div class="xm-strip"></div></div>
+                        </div>
+                        <div class="xm-x">✕</div>
+                        <div class="xm-col">
+                            <div class="xm-label">互動對象</div>
+                            <div class="xm-window" id="xmReel2"><div class="xm-strip"></div></div>
+                        </div>
+                    </div>
+                    <div class="xm-lever" id="xmLever" onclick="pullSlot()">
+                        <div class="xm-stick"></div><div class="xm-ball"></div><div class="xm-base"></div>
+                    </div>
+                </div>
+                <div class="xm-banner" id="xmBanner">按下 PULL，抽出你的命運</div>
+            </div>
+
+            <button class="xm-pull" id="xmPull" onclick="pullSlot()">
+                <span class="eng-font xm-pull-main">PULL</span><span id="xmPullSub">/ 開始懲罰</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 彩蛋全螢幕卡 -->
+    <div id="jpOverlay" class="jp-overlay">
+        <div class="jp-lights" id="jpLights"></div>
+        <div class="jp-fx" id="jpFx"></div>
+        <div class="jp-card">
+            <div class="jp-icons" id="jpIcons"></div>
+            <div class="jp-kicker" id="jpKicker"></div>
+            <div class="jp-title" id="jpTitle"></div>
+            <div class="jp-sub" id="jpSub"></div>
+            <button class="jp-btn" id="jpBtn" onclick="closeJackpot()"></button>
+        </div>
+    </div>
+
     <script>
         // --- Data (更新後的名字) ---
         const conditions = [
@@ -541,7 +746,7 @@
             "LINE未讀訊息數量最多的人",
             "手機最後一碼數字最大的人",
             "生日離聖誕節最近的人",
-            "加入「球隊資歷」最淺的人 (非年紀)",
+            "加入「球隊資歷」最淺的人",
             "年齡最大的人",
             "錢包裡現金最少的人",
             "穿的襪子最長的人",
@@ -554,9 +759,9 @@
         
         // 更新球員名單
         const names = [
-            "彭瑀霈", "洪峻恩", "魏健祐", "廣承琳", "戴肇霆", "蔡念瑾",
-            "黃睿妤", "江祐寬", "沈冠佑", "陳璽恩", "陳可晴", "黃郁凱","李珮瑄", 
-            "吳慶恩", "范永佳", "黃泠銜", "嚴詠煜", "林丞佑", "崔晉嘉", "李承澔"
+            "洪峻恩", "魏健祐", "蔡念瑾","許宸銘","羅少揚","向星錏","陳炘彤",
+            "黃睿妤", "沈冠佑", "陳璽恩", "陳可晴","楊竣淋","洪睿臨","陳昊謙",
+            "范永佳", "黃泠銜", "嚴詠煜", "李承澔","張景翔","陳李凱","陳柏聿","陳睿澤"
         ];
 
         function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -570,6 +775,7 @@
             document.getElementById(`theme${id}`).classList.add('active');
 
             if(id === 1) initGacha(); else stopGacha();
+            if(id === 4) xmRenderAll();
         }
 
         // --- Theme 1: Baseball Gacha (Canvas) ---
@@ -761,6 +967,317 @@
         // Init
         window.onload = () => initGacha();
 
+
+        // --- Theme 4: 聖誕拉霸機 ---
+        const XM_ACTIONS = [
+            { id: 'plank',  text: '棒式撐體 30 秒' },
+            { id: 'pushup', text: '伏地挺身 15 下' },
+            { id: 'dance',  text: '跳一段舞蹈' },
+            { id: 'sing',   text: '唱一段歌' },
+            { id: 'coach',  text: '模仿教練或隊長的口頭禪' },
+            { id: 'praise', text: '誇獎三個優點' },
+            { id: 'meme',   text: '模仿一段球隊的經典梗' },
+            { id: 'story',  text: '拍一段搞笑限時動態上傳' },
+            { id: 'idol',   text: '用偶像劇語氣深情告白' },
+            { id: 'cheers', text: '猜拳輸的人乾一杯' }
+        ];
+        const XM_TARGETS = [
+            { id: 'right',   text: '右邊的人' },
+            { id: 'left',    text: '左邊的人' },
+            { id: 'captain', text: '隊長' },
+            { id: 'coachT',  text: '教練' },
+            { id: 'thanks',  text: '你最想感謝的人' },
+            { id: 'pick',    text: '自己指定一個人' },
+            { id: 'vote',    text: '全場投選一個人' },
+            { id: 'prev',    text: '上一位表演的人' },
+            { id: 'all',     text: '全場一起參與' },
+            { id: 'pos',     text: '跟你同守備位置的人（任選）' },
+            { id: 'self',    text: '自己' }
+        ];
+
+        // 說明欄：依「動作 × 對象」產生詳細說明
+        function xmDescribe(a, t) {
+            const self = t.id === 'self', all = t.id === 'all';
+            const n = ({ pick: '你指定的人', vote: '全場投票選出的人', pos: '同守備位置的人（任選）' })[t.id] || t.text;
+            const D = {
+                plank:  () => self ? '自己獨自棒式撐體 30 秒，全場幫你倒數' : all ? '全場一起棒式撐體 30 秒，由你喊口令' : `與${n}一起棒式撐體 30 秒`,
+                pushup: () => self ? '自己一個人做完 15 下，全場幫你數' : all ? '全場合力分攤，湊滿 15 下' : `與${n}合力分攤湊滿 15 下`,
+                dance:  () => self ? '自己上台獨舞 15 秒，全場負責打節拍' : all ? '拉全場一起跳 15 秒，或讓大家坐著當大爺，由你對著大家熱舞 15 秒' : `拉${n}一起跳 15 秒，或讓${n}坐著當大爺，由你對著對方熱舞 15 秒`,
+                sing:   () => self ? '打開手機自拍鏡頭，看著自己的眼睛清唱 15 秒' : all ? '看著全場每個人的眼睛清唱 15 秒' : `看著${n}的眼睛清唱 15 秒`,
+                coach:  () => self ? '你一人分飾兩角，自導自演一段情境劇，模仿教練或隊長的口頭禪' : all ? '你帶著全場一起情境劇演練，模仿教練或隊長的口頭禪' : `你和${n}一起情境劇演練，模仿教練或隊長的口頭禪`,
+                praise: () => self ? '真誠地講出自己的三個優點（不准謙虛）' : `真誠地講出${n}的三個優點`,
+                meme:   () => self ? '自己一個人還原球隊今年的搞笑名場面或招牌動作' : all ? '帶著全場一起還原球隊今年的搞笑名場面或招牌動作' : `拉著${n}一起還原球隊今年的搞笑名場面或招牌動作`,
+                story:  () => self ? '自己拍一段搞笑影片並上傳限時動態' : all ? '拉著全場一起入鏡，拍一段影片並上傳限時動態' : `拉著${n}一起入鏡，拍一段影片並上傳限時動態`,
+                idol:   () => self ? '對著自己，用最浮誇的偶像劇台詞深情告白' : all ? '用最浮誇的偶像劇台詞對全場告白' : `用最浮誇的偶像劇台詞對${n}告白`,
+                cheers: () => self ? '自己對自己猜拳，沒有贏家，直接乾一杯！' : all ? '全場一起猜拳，輸的人直接乾一杯！' : `與${n}進行一把定生死的猜拳，輸的人直接乾一杯！`
+            };
+            return D[a.id]();
+        }
+        const XM_SANTA = { id: 'santa', special: 'santa', icon: '🎅', text: '聖誕老人' };
+        const XM_BALL  = { id: 'ball',  special: 'ball',  icon: '⚾', text: '棒球' };
+        const XM_V = 14;          // 全速轉動（格/秒）
+        const XM_P_SANTA = 0.05, XM_P_BALL = 0.05;   // 彩蛋機率
+        const xmReels = [];
+        let xmBusy = false, xmRaf = 0, xmLastAction = null, xmOut = null, xmStopped = 0;
+        let xmSound = true, xmAudio = null, xmLastTick = 0;
+
+        function xmShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        function xmBulbRow(el, n) { el.innerHTML = Array.from({ length: n }, () => '<span class="xm-bulb"></span>').join(''); }
+
+        function initSlotMachine() {
+            xmBulbRow(document.getElementById('xmBulbs'), 11);
+            xmBulbRow(document.getElementById('jpLights'), 14);
+            const defs = [
+                { id: 'xmReel1', list: XM_ACTIONS, a: [XM_SANTA, 2], b: [XM_BALL, 8] },
+                { id: 'xmReel2', list: XM_TARGETS, a: [XM_BALL, 3],  b: [XM_SANTA, 9] }
+            ];
+            defs.forEach(d => {
+                const items = xmShuffle(d.list.slice());
+                items.splice(d.a[1], 0, d.a[0]);
+                items.splice(d.b[1], 0, d.b[0]);
+                const win = document.getElementById(d.id);
+                const strip = win.querySelector('.xm-strip');
+                strip.innerHTML = items.concat([items[0]]).map(it =>
+                    `<div class="xm-item${it.special ? ' sp' : ''}">${it.special ? `<div class="ic">${it.icon}</div>` : `<div>${it.text}</div>`}</div>`
+                ).join('');
+                xmReels.push({ win, strip, items, K: items.length, p: Math.floor(Math.random() * items.length), phase: 'idle', lastInt: 0 });
+            });
+            xmRenderAll();
+            window.addEventListener('resize', xmRenderAll);
+        }
+
+        function xmRender(r) {
+            const first = r.strip.firstElementChild;
+            if (!first) return;
+            const H = first.offsetHeight;
+            const pos = ((r.p % r.K) + r.K) % r.K;
+            r.strip.style.transform = `translate3d(0, ${-pos * H}px, 0)`;
+        }
+        function xmRenderAll() { xmReels.forEach(xmRender); }
+
+        // 決定這一拉的結果（先決定，再讓滾輪「剛好」停在那裡）
+        function xmDecide(force) {
+            const normalAction = () => {
+                let a; do { a = getRandom(XM_ACTIONS); } while (a.id === xmLastAction);
+                return a;
+            };
+            const normalTarget = a => {
+                let t; do { t = getRandom(XM_TARGETS); } while (a && a.id === 'praise' && t.id === 'all'); // 全場無法被「誇獎」
+                return t;
+            };
+            const r = Math.random();
+            let kind = 'normal';
+            if (force === 'santa' || (!force && r < XM_P_SANTA)) kind = 'santa';
+            else if (force === 'ball' || (!force && r < XM_P_SANTA + XM_P_BALL)) kind = 'ball';
+
+            if (kind === 'santa') return { kind, a: XM_SANTA, b: XM_SANTA };
+            if (kind === 'ball')  return { kind, a: XM_BALL,  b: XM_BALL };
+
+            // 一般結果，偶爾製造「差一點」的緊張感
+            const q = Math.random();
+            if (q < 0.08) {            // 第一軸停在彩蛋，第二軸沒對上（差一點）
+                const sp = Math.random() < .5 ? XM_SANTA : XM_BALL;
+                const other = sp === XM_SANTA ? XM_BALL : XM_SANTA;
+                return { kind, a: sp, b: Math.random() < .5 ? other : normalTarget(null) };
+            }
+            const a = normalAction();
+            return { kind, a, b: normalTarget(a) };
+        }
+
+        function pullSlot(force) {
+            if (xmBusy) return;
+            xmBusy = true; xmStopped = 0;
+            xmEnsureAudio();
+            const out = xmDecide(typeof force === 'string' ? force : undefined);
+            xmOut = out;
+            const now = performance.now();
+            const timing = [
+                { spin: 900,  dec: 1400 },
+                { spin: 1900, dec: out.a.special ? 2700 : 1900 }   // 第一軸停在彩蛋時，第二軸拖久一點
+            ];
+            const banner = document.getElementById('xmBanner');
+            banner.className = 'xm-banner';
+            banner.textContent = '轉動中⋯⋯';
+            document.getElementById('xmMachine').classList.add('spinning');
+            document.getElementById('xmMachine').classList.remove('shake');
+            const btn = document.getElementById('xmPull');
+            btn.disabled = true;
+            document.getElementById('xmPullSub').textContent = '/ 命運轉動中';
+            const lever = document.getElementById('xmLever');
+            lever.classList.remove('pulled'); void lever.offsetWidth; lever.classList.add('pulled');
+            xmPullSound();
+
+            xmReels.forEach((r, i) => {
+                const item = i === 0 ? out.a : out.b;
+                r.target = r.items.indexOf(item);
+                r.phase = 'spin'; r.last = now; r.stopAt = now + timing[i].spin; r.dec = timing[i].dec;
+                r.lastInt = Math.floor(r.p);
+                r.strip.classList.add('fast');
+                r.win.classList.remove('landed', 'hit', 'jp');
+            });
+            if (!xmRaf) xmRaf = requestAnimationFrame(xmLoop);
+        }
+
+        function xmLoop(now) {
+            let any = false;
+            xmReels.forEach((r, i) => {
+                if (r.phase === 'idle') return;
+                any = true;
+                if (r.phase === 'spin') {
+                    const dt = Math.min(now - r.last, 50); r.last = now;
+                    r.p += XM_V * dt / 1000;
+                    if (now >= r.stopAt) {
+                        const p0 = ((r.p % r.K) + r.K) % r.K;
+                        let d = ((r.target - p0) + r.K) % r.K;
+                        const min = XM_V * r.dec / 3000;     // 讓減速起始速度與全速銜接
+                        while (d < min) d += r.K;
+                        r.d0 = r.p; r.d = d; r.tDec = now; r.phase = 'decel';
+                    }
+                } else if (r.phase === 'decel') {
+                    const u = Math.min(1, (now - r.tDec) / r.dec);
+                    r.p = r.d0 + r.d * (1 - Math.pow(1 - u, 3));
+                    if (u > 0.5) r.strip.classList.remove('fast');
+                    if (u >= 1) { r.p = r.target; r.phase = 'idle'; xmRender(r); xmReelStopped(i); return; }
+                }
+                const fi = Math.floor(r.p);
+                if (fi !== r.lastInt) { r.lastInt = fi; xmTick(now); }
+                xmRender(r);
+            });
+            xmRaf = any ? requestAnimationFrame(xmLoop) : 0;
+        }
+
+        function xmReelStopped(i) {
+            const r = xmReels[i];
+            const it = r.items[r.target];
+            r.win.classList.add('landed');
+            if (it.special) r.win.classList.add('hit');
+            xmStopSound(!!it.special);
+            xmVibe(it.special ? [40, 30, 40] : 25);
+            xmStopped++;
+            if (xmStopped === 2) setTimeout(xmFinish, 450);
+        }
+
+        function xmFinish() {
+            const out = xmOut;
+            const machine = document.getElementById('xmMachine');
+            machine.classList.remove('spinning');
+            const banner = document.getElementById('xmBanner');
+            const btn = document.getElementById('xmPull');
+            const finish = () => {
+                xmBusy = false; btn.disabled = false;
+                document.getElementById('xmPullSub').textContent = '/ 再拉一次';
+            };
+            if (out.kind === 'normal') {
+                xmLastAction = out.a.special ? xmLastAction : out.a.id;
+                if (out.a.special || out.b.special) {
+                    // 差一點！沒有湊成雙連，重新給一個真正的懲罰
+                    banner.className = 'xm-banner show';
+                    banner.innerHTML = '<small>差一點⋯⋯</small><b>彩蛋沒有湊成雙連</b><p class="xm-desc">這次沒有懲罰，再拉一次吧！</p>';
+                    xmDing(false);
+                } else {
+                    banner.className = 'xm-banner show';
+                    banner.innerHTML = `<p class="xm-desc">${xmDescribe(out.a, out.b)}</p>`;
+                    xmDing(true);
+                }
+                finish();
+                return;
+            }
+            // 雙連彩蛋
+            xmReels.forEach(r => { r.win.classList.remove('hit'); r.win.classList.add('jp'); });
+            machine.classList.add('shake');
+            xmJackpotSound(out.kind);
+            xmVibe([80, 40, 80, 40, 160]);
+            banner.className = 'xm-banner show';
+            banner.innerHTML = out.kind === 'santa'
+                ? '<small>彩蛋觸發</small><b>免罰金牌</b><p class="xm-desc">聖誕老人出手相救，這次不用受罰！</p>'
+                : '<small>彩蛋觸發</small><b>全員乾杯</b><p class="xm-desc">要死一起死！大家一起乾杯！</p>';
+            setTimeout(() => xmShowJackpot(out.kind), 900);
+            finish();
+        }
+
+        // --- 彩蛋全螢幕卡 ---
+        function xmShowJackpot(kind) {
+            const cfg = {
+                santa: { icons: '🎅🎅', kicker: '聖誕老人雙連', title: '免罰金牌', sub: '聖誕老人出手相救，這次逃過一劫！', btn: '收下金牌' },
+                ball:  { icons: '⚾⚾', kicker: '棒球雙連', title: '全員乾杯', sub: '要死一起死！大家一起來', btn: '乾杯！' }
+            }[kind];
+            const ov = document.getElementById('jpOverlay');
+            document.getElementById('jpIcons').textContent = cfg.icons;
+            document.getElementById('jpKicker').textContent = cfg.kicker;
+            document.getElementById('jpTitle').textContent = cfg.title;
+            document.getElementById('jpSub').textContent = cfg.sub;
+            document.getElementById('jpBtn').textContent = cfg.btn;
+            ov.className = 'jp-overlay show ' + kind;
+            xmBurst(kind);
+        }
+        function closeJackpot() {
+            document.getElementById('jpOverlay').classList.remove('show');
+            document.getElementById('jpFx').innerHTML = '';
+            xmReels.forEach(r => r.win.classList.remove('jp'));
+        }
+        function xmBurst(kind) {
+            const layer = document.getElementById('jpFx');
+            layer.innerHTML = '';
+            const colors = kind === 'santa' ? ['#FFD700', '#fff', '#2ee66f', '#ff4a4a', '#ffe98a'] : ['#ff3b3b', '#fff', '#ff9a9a', '#FFD700'];
+            const H = window.innerHeight;
+            for (let i = 0; i < 80; i++) {
+                const el = document.createElement('div');
+                const emoji = (kind === 'ball' && i % 4 === 0) ? '⚾' : (kind === 'santa' && i % 7 === 0) ? '❄️' : null;
+                el.style.cssText = 'position:absolute;left:50%;top:38%;';
+                if (emoji) { el.textContent = emoji; el.style.fontSize = (16 + Math.random() * 14) + 'px'; }
+                else {
+                    const w = 6 + Math.random() * 8;
+                    el.style.width = w + 'px'; el.style.height = (w * (.5 + Math.random())) + 'px';
+                    el.style.background = colors[i % colors.length];
+                    el.style.borderRadius = Math.random() < .4 ? '50%' : '2px';
+                }
+                layer.appendChild(el);
+                const dx = (Math.random() - .5) * window.innerWidth * 1.1;
+                const up = -(80 + Math.random() * 220);
+                const rot = (Math.random() - .5) * 900;
+                el.animate([
+                    { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${dx * .6}px, ${up}px) rotate(${rot * .5}deg)`, opacity: 1, offset: .3 },
+                    { transform: `translate(${dx}px, ${H}px) rotate(${rot}deg)`, opacity: .9 }
+                ], { duration: 1800 + Math.random() * 1800, delay: Math.random() * 250, easing: 'cubic-bezier(.3,.4,.6,1)', fill: 'forwards' });
+            }
+        }
+
+        // --- 音效（WebAudio 即時合成，不需要音檔）---
+        function xmEnsureAudio() {
+            if (!xmSound) return;
+            try {
+                if (!xmAudio) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) xmAudio = new AC(); }
+                if (xmAudio && xmAudio.state === 'suspended') xmAudio.resume();
+            } catch (e) {}
+        }
+        function xmTone(freq, dur, type, vol, delay, endFreq) {
+            if (!xmSound || !xmAudio) return;
+            try {
+                const t = xmAudio.currentTime + (delay || 0);
+                const o = xmAudio.createOscillator(), g = xmAudio.createGain();
+                o.type = type || 'sine';
+                o.frequency.setValueAtTime(freq, t);
+                if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(xmAudio.destination);
+                o.start(t); o.stop(t + dur + 0.03);
+            } catch (e) {}
+        }
+        function xmTick(now) { if (now - xmLastTick < 45) return; xmLastTick = now; xmTone(1100 + Math.random() * 250, 0.03, 'square', 0.025); }
+        function xmPullSound() { xmTone(320, 0.4, 'sawtooth', 0.05, 0, 90); for (let k = 0; k < 5; k++) xmTone(700, 0.03, 'square', 0.03, k * 0.07); }
+        function xmStopSound(special) { xmTone(150, 0.24, 'sine', 0.28, 0, 55); xmTone(special ? 1500 : 900, 0.06, 'square', 0.05); if (special) xmTone(2000, 0.3, 'triangle', 0.06, 0.05); }
+        function xmDing(good) { if (good) { xmTone(880, 0.45, 'triangle', 0.12); xmTone(1320, 0.55, 'triangle', 0.08, 0.09); } else { xmTone(330, 0.35, 'triangle', 0.1, 0, 220); } }
+        function xmJackpotSound(kind) {
+            if (kind === 'santa') { [1047, 1319, 1568, 2093, 2637, 3136].forEach((f, i) => xmTone(f, 0.7, 'triangle', 0.1, i * 0.11)); }
+            else { for (let k = 0; k < 8; k++) xmTone(k % 2 ? 520 : 780, 0.2, 'square', 0.05, k * 0.22); xmTone(90, 0.8, 'sine', 0.3); }
+        }
+        function xmVibe(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+        initSlotMachine();
     </script>
 </body>
 </html>
